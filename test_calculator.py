@@ -52,6 +52,97 @@ def factorial(n: int) -> int:
     return result
 
 
+def get_number(prompt: str) -> Number:
+    """Get a number from user input."""
+    while True:
+        try:
+            val = input(prompt)
+            if '.' in val:
+                return float(val)
+            return int(val)
+        except ValueError:
+            print("Please enter a valid number.")
+
+
+def interactive_mode():
+    """Run the calculator in interactive mode."""
+    print("\n=== Interactive Calculator ===")
+    print("Operations: +, -, *, /, ^, %, !")
+    print("Type 'quit' or 'q' to exit\n")
+
+    while True:
+        user_input = input("Enter expression (e.g. 10 + 3): ").strip()
+
+        if user_input.lower() in ('quit', 'q', 'exit'):
+            print("Goodbye!")
+            break
+
+        if not user_input:
+            continue
+
+        # Handle factorial (single number)
+        if user_input.endswith('!'):
+            try:
+                n = int(user_input[:-1].strip())
+                result = factorial(n)
+                print(f"{user_input} = {result}")
+            except ValueError as e:
+                print(f"Error: {e}")
+            continue
+
+        # Parse binary operations
+        ops = ['+', '-', '*', '/', '^', '%']
+        op_found = None
+        op_index = -1
+
+        for op in ops:
+            if op in user_input:
+                op_found = op
+                op_index = user_input.index(op)
+                break
+
+        if op_found is None:
+            print("Invalid expression. Use format: number operator number")
+            continue
+
+        try:
+            a = float(user_input[:op_index].strip())
+            b = float(user_input[op_index+1:].strip())
+
+            # Convert to int if possible
+            if a == int(a):
+                a = int(a)
+            if b == int(b):
+                b = int(b)
+
+            if op_found == '+':
+                result = add(a, b)
+            elif op_found == '-':
+                result = subtract(a, b)
+            elif op_found == '*':
+                result = multiply(a, b)
+            elif op_found == '/':
+                result = divide(a, b)
+            elif op_found == '^':
+                result = power(a, b)
+            elif op_found == '%':
+                result = modulo(a, b)
+
+            # Format result
+            if isinstance(result, float):
+                if result == int(result):
+                    result = int(result)
+                else:
+                    result = round(result, 4)
+
+            print(f"{a} {op_found} {b} = {result}")
+
+        except ValueError as e:
+            print(f"Error: {e}")
+        except Exception as e:
+            print(f"Error: Invalid expression - {e}")
+
+
 def main():
     """Run a demo of all operations."""
     x, y = 10, 3
@@ -65,4 +156,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == '--interactive':
+        interactive_mode()
+    else:
+        main()
