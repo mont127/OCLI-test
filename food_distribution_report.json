@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-05-28T17:52:01.437375",
+  "total_regions": 10,
+  "high_priority_regions": [
+    {
+      "region_id": "PAK",
+      "name": "Pakistan",
+      "priority_score": 99000000000000.0,
+      "population": 220000000,
+      "food_insecurity_level": 0.45
+    },
+    {
+      "region_id": "NGA",
+      "name": "Nigeria",
+      "priority_score": 84000000000000.0,
+      "population": 210000000,
+      "food_insecurity_level": 0.4
+    },
+    {
+      "region_id": "AFG",
+      "name": "Afghanistan",
+      "priority_score": 28500000000000.0,
+      "population": 38000000,
+      "food_insecurity_level": 0.75
+    },
+    {
+      "region_id": "YEM",
+      "name": "Yemen",
+      "priority_score": 24650000000000.0,
+      "population": 29000000,
+      "food_insecurity_level": 0.85
+    },
+    {
+      "region_id": "SUD",
+      "name": "Sudan",
+      "priority_score": 24200000000000.004,
+      "population": 44000000,
+      "food_insecurity_level": 0.55
+    }
+  ],
+  "medium_priority_regions": [
+    {
+      "region_id": "IRQ",
+      "name": "Iraq",
+      "priority_score": 20000000000000.0,
+      "population": 40000000,
+      "food_insecurity_level": 0.5
+    },
+    {
+      "region_id": "SYR",
+      "name": "Syria",
+      "priority_score": 11050000000000.0,
+      "population": 17000000,
+      "food_insecurity_level": 0.65
+    },
+    {
+      "region_id": "SOM",
+      "name": "Somalia",
+      "priority_score": 10500000000000.0,
+      "population": 15000000,
+      "food_insecurity_level": 0.7
+    },
+    {
+      "region_id": "SSD",
+      "name": "South Sudan",
+      "priority_score": 7920000000000.0,
+      "population": 11000000,
+      "food_insecurity_level": 0.72
+    },
+    {
+      "region_id": "ETH",
+      "name": "Ethiopia",
+      "priority_score": 7200000000000.0,
+      "population": 12000000,
+      "food_insecurity_level": 0.6
+    }
+  ],
+  "low_priority_regions": [],
+  "total_food_needed": 317020000000000.0
+}
