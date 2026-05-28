@@ -1,0 +1,20 @@
+
+        Data Analysis Report
+        ====================
+        
+        Generated on: 2026-05-28 16:55:04
+        
+        Dataset Summary:
+        - Rows: 1000
+        - Columns: 6
+        - Numeric columns: 5
+        - Categorical columns: 1
+        
+        Missing Values:
+        {'age': 0, 'income': 0, 'education_years': 0, 'experience': 0, 'satisfaction': 0, 'region': 0}
+        
+        Key Insights:
+        - The dataset contains 1000 records
+        - Income shows strong correlation with education and experience
+        - Satisfaction levels vary across different regions
+        
